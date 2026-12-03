@@ -57,13 +57,13 @@ public struct Rect : IEquatable<Rect>
     public int Width
     {
         get => unchecked(_right - _left);
-        set => _right = unchecked(_left - value);
+        set => _right = unchecked(value + _left);
     }
 
     public int Height
     {
         get => unchecked(_bottom - _top);
-        set => _bottom = unchecked(_top - value);
+        set => _bottom = unchecked(value + _top);
     }
 
     public readonly bool IsEmpty => _left == 0 && _top == 0 && _right == 0 && _bottom == 0;
